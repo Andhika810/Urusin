@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { daftarUrusan } from "@/data/urusan";
 import { labelKategori } from "@/data/kategori";
-import { KartuOg, ambilFont, hexKategori } from "@/lib/Og";
+import { KartuOg, ambilFont, hexKategori } from "@/lib/og";
 
 export const alt = "Panduan urusan dokumen di Urusin";
 export const size = { width: 1200, height: 630 };
