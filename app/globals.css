@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* dasar */
+  --color-kertas: #f2f5f8;
+  --color-panel: #ffffff;
+  --color-tinta: #16233b;
+  --color-redup: #55627a;
+  --color-garis: #c5cfda;
+
+  /* warna tebal */
+  --color-stabilo: #ffd94a;
+  --color-pink: #ff8fb7;
+  --color-tosca: #2fd0b5;
+  --color-sky: #7db2ff;
+  --color-oranye: #ff9b54;
+  --color-ungu: #a992ff;
+  --color-batu: #9fb0c8;
+
+  /* status */
+  --color-cap: #ce1126;
+  --color-hijau: #1b7a5a;
+
+  /* warna lembut */
+  --color-langit: #cfe0ff;
+  --color-mawar: #ffdbe8;
+  --color-mint: #c9f3e8;
+  --color-peach: #ffd6c9;
+  --color-lilac: #e3d9ff;
+  --color-madu: #ffe79a;
+  --color-daun: #cdebdd;
+  --color-awan: #e8edf3;
+
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-kertas);
+  color: var(--color-tinta);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* gaya "stiker": garis tebal dan bayangan keras */
+  .tebal {
+    border: 2px solid var(--color-tinta);
+    box-shadow: 4px 4px 0 0 var(--color-tinta);
+  }
+  .tebal-cap {
+    border: 2px solid var(--color-cap);
+    box-shadow: 5px 5px 0 0 var(--color-cap);
+  }
+  .tebal-kuning {
+    border: 2px solid var(--color-tinta);
+    box-shadow: 6px 6px 0 0 var(--color-stabilo);
+  }
+  .tebal-hover {
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .tebal-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--color-tinta);
+  }
+  .tebal-hover:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 var(--color-tinta);
+  }
+
+  /* pola titik untuk latar */
+  .pola-titik {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.16) 1.5px,
+      transparent 1.5px
+    );
+    background-size: 22px 22px;
+  }
+  .pola-titik-gelap {
+    background-image: radial-gradient(
+      rgba(22, 35, 59, 0.14) 1.5px,
+      transparent 1.5px
+    );
+    background-size: 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== Cetak ===== */
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+  body > header,
+  body > footer {
+    display: none !important;
+  }
 }
